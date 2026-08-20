@@ -24,7 +24,8 @@ from telegram import Update, ForceReply, ChatAction
 from telegram.ext import Updater, CommandHandler, MessageHandler, Filters, CallbackContext
 
 #meshtastic
-from meshtastic.serial_interface import SerialInterface
+import meshtastic
+import meshtastic.serial_interface
 
 #helper
 from functools import wraps
@@ -153,7 +154,7 @@ def connect_interface() -> None:
         meshtastic_interface.close()
 
     try:
-        meshtastic_interface = SerialInterface(meshtastic_serial)
+        meshtastic_interface = meshtastic.serial_interface.SerialInterface(meshtastic_serial)
     except Exception as e:
         logger.error("Meshtastic interface is missing\n>> %s" % str(e))
     return meshtastic_interface
